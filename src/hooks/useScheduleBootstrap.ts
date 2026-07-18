@@ -2,8 +2,8 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { useEffect, useRef, useState } from 'react';
 
 import { firebaseAuth } from '../firebase.ts';
+import type { LeitnerState } from '../services/leitner.ts';
 import { createLeitnerState, getStoredSchedule, syncUserSchedule } from '../services/scheduleSync.ts';
-import type { LeitnerState } from '../state.ts';
 
 type ScheduleBootstrapState = { status: 'loading' } | { leitnerState: LeitnerState; status: 'ready' };
 

@@ -1,5 +1,7 @@
 export type VerbTimeShortName = 'presente' | 'pps' | 'imperfeito' | 'imperativoAfirmativo' | 'imperativoNegativo';
 
+export type QuizVerbType = 'regular' | 'irregular' | 'both';
+
 export type VerbTime = {
   fullName: string;
   shortName: VerbTimeShortName;

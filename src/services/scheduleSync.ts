@@ -1,5 +1,5 @@
+import { LeitnerState, type Progress, type VerbReviewSchedule, type WordProgress } from './leitner.ts';
 import { loadVerbReviewSchedule, patchVerbReviewScheduleItem, saveVerbReviewSchedule } from './verbReviewSchedule.ts';
-import { LeitnerState, type Progress, type VerbReviewSchedule, type WordProgress } from '../state.ts';
 
 export function getStoredSchedule(): VerbReviewSchedule {
   return LeitnerState.readFromStorage() ?? { items: {}, updatedAt: 0 };

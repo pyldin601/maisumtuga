@@ -1,6 +1,6 @@
 import { deleteField, doc, getDoc, setDoc } from 'firebase/firestore';
-import { firebaseDb } from '../firebase';
-import type { Progress, VerbReviewSchedule, WordProgress } from '../state';
+import { firebaseDb } from '../firebase.ts';
+import type { Progress, VerbReviewSchedule, WordProgress } from './leitner.ts';
 
 const verbReviewSchedulesCollection = 'verbReviewSchedules';
 

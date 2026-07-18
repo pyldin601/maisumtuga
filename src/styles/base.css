@@ -1,0 +1,68 @@
+:root {
+  --black: #11100d;
+  --white: #f4f1e8;
+  --white-strong: #f8f5eb;
+  --white-muted: rgba(244, 241, 232, 0.72);
+  --white-faint: rgba(244, 241, 232, 0.36);
+  --green: #73d68a;
+  --red: #e2776f;
+  --tense-futuro: #79c99a;
+  --tense-imperativo-afirmativo: #8fd0cf;
+  --tense-imperativo-negativo: #d99898;
+  --tense-imperfeito: #c2a9df;
+  --tense-pps: #88b7df;
+  --tense-presente: #dfaa67;
+  --quiz-bottom-offset: clamp(4.5rem, 12vh, 6.5rem);
+  --quiz-row-gap: 11rem;
+  --app-height: 100vh;
+
+  color: var(--white);
+  background: var(--black);
+  color-scheme: dark;
+  font-family: 'Avenir Next', Avenir, 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  width: 100%;
+  height: var(--app-height);
+  margin: 0;
+  overflow: hidden;
+}
+
+html {
+  background: var(--black);
+}
+
+body {
+  color: var(--white);
+  background: radial-gradient(circle at 50% 0%, rgba(244, 241, 232, 0.07), transparent 31rem), var(--black);
+}
+
+.page {
+  height: var(--app-height);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.sr-only {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

@@ -1,5 +1,13 @@
 import type { VerbTime, VerbTimeShortName } from './verbTypes.ts';
 
+export const quizVerbTimeOptions = [
+  'presente',
+  'pps',
+  'imperfeito',
+  'imperativoAfirmativo',
+  'imperativoNegativo',
+] as const satisfies readonly VerbTimeShortName[];
+
 export const a2VerbTimes: Record<VerbTimeShortName, VerbTime> = {
   presente: {
     fullName: 'presente',

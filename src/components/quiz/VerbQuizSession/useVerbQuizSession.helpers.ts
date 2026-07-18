@@ -1,5 +1,5 @@
 import type { VerbQuizQuestion } from '../../../data/verbTypes.ts';
-import type { VerbQuizSessionAnswer, VerbQuizSessionItem } from './useVerbQuizSession';
+import type { VerbQuizSessionAnswer, VerbQuizSessionItem } from './useVerbQuizSession.ts';
 
 function createAnswerId(): string {
   return crypto.randomUUID();

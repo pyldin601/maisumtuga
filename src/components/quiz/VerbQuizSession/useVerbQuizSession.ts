@@ -1,7 +1,12 @@
 import { useCallback, useState } from 'react';
 
 import type { VerbQuizQuestion } from '../../../data/verbTypes.ts';
-import { createAnswer, createInitialAnswers, getIsSessionClosed, getSessionItems } from './useVerbQuizSession.helpers';
+import {
+  createAnswer,
+  createInitialAnswers,
+  getIsSessionClosed,
+  getSessionItems,
+} from './useVerbQuizSession.helpers.ts';
 
 export type VerbQuizSessionAnswer = {
   readonly answerId: string;

@@ -1,19 +1,4 @@
-import type { VerbTimeShortName } from './data/verbTypes.ts';
-
-const legacyProgressKey = 'leitner-progress';
-const verbReviewSchedulesKey = 'verbReviewSchedules';
-const quizVerbTypeKey = 'quizVerbType';
-const quizVerbTimesKey = 'quizVerbTimes';
-
-export type QuizVerbType = 'regular' | 'irregular' | 'both';
-
-export const quizVerbTimeOptions = [
-  'presente',
-  'pps',
-  'imperfeito',
-  'imperativoAfirmativo',
-  'imperativoNegativo',
-] as const satisfies readonly VerbTimeShortName[];
+import { storageKeys } from '../lib/storageKeys.ts';
 
 type QuizItem = {
   infinitiveForm: string;
@@ -34,48 +19,6 @@ export type VerbReviewSchedule = {
   items: Progress;
   updatedAt: number;
 };
-
-export function readQuizVerbType(): QuizVerbType {
-  const storedVerbType = localStorage.getItem(quizVerbTypeKey);
-
-  if (storedVerbType === 'regular' || storedVerbType === 'irregular' || storedVerbType === 'both') {
-    return storedVerbType;
-  }
-
-  return 'both';
-}
-
-export function writeQuizVerbType(verbType: QuizVerbType): void {
-  localStorage.setItem(quizVerbTypeKey, verbType);
-}
-
-function isQuizVerbTime(value: string): value is VerbTimeShortName {
-  return quizVerbTimeOptions.some((time) => time === value);
-}
-
-export function readQuizVerbTimes(): readonly VerbTimeShortName[] {
-  const storedVerbTimes = localStorage.getItem(quizVerbTimesKey);
-
-  if (!storedVerbTimes) {
-    return quizVerbTimeOptions;
-  }
-
-  const parsedVerbTimes = JSON.parse(storedVerbTimes) as unknown;
-
-  if (!Array.isArray(parsedVerbTimes)) {
-    return quizVerbTimeOptions;
-  }
-
-  const verbTimes = parsedVerbTimes.filter((value): value is VerbTimeShortName => {
-    return typeof value === 'string' && isQuizVerbTime(value);
-  });
-
-  return verbTimes.length > 0 ? verbTimes : quizVerbTimeOptions;
-}
-
-export function writeQuizVerbTimes(verbTimes: readonly VerbTimeShortName[]): void {
-  localStorage.setItem(quizVerbTimesKey, JSON.stringify(verbTimes));
-}
 
 type ProgressPatch = {
   key: string;
@@ -121,7 +64,6 @@ export class LeitnerState {
   private readonly syncProgressPatch?: SyncProgressPatch;
 
   constructor(progress: Progress, syncProgressPatch?: SyncProgressPatch, updatedAt = Date.now()) {
-    // key -> { box, due }
     this.progress = progress;
     this.updatedAt = updatedAt;
     this.syncProgressPatch = syncProgressPatch;
@@ -138,15 +80,15 @@ export class LeitnerState {
   }
 
   static readFromStorage(): VerbReviewSchedule | null {
-    return parseVerbReviewSchedule(localStorage.getItem(verbReviewSchedulesKey));
+    return parseVerbReviewSchedule(localStorage.getItem(storageKeys.verbReviewSchedules));
   }
 
   static readLegacyFromStorage(): VerbReviewSchedule | null {
-    return parseVerbReviewSchedule(localStorage.getItem(legacyProgressKey));
+    return parseVerbReviewSchedule(localStorage.getItem(storageKeys.legacyLeitnerProgress));
   }
 
   static removeLegacyFromStorage(): void {
-    localStorage.removeItem(legacyProgressKey);
+    localStorage.removeItem(storageKeys.legacyLeitnerProgress);
   }
 
   static fromProgress(progress: Progress, syncProgressPatch?: SyncProgressPatch, updatedAt = Date.now()): LeitnerState {
@@ -221,7 +163,7 @@ export class LeitnerState {
   saveWithUpdatedAt(updatedAt: number): void {
     this.updatedAt = updatedAt;
     localStorage.setItem(
-      verbReviewSchedulesKey,
+      storageKeys.verbReviewSchedules,
       JSON.stringify({
         items: this.progress,
         updatedAt: this.updatedAt,

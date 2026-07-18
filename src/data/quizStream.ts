@@ -1,24 +1,22 @@
+import { shuffle } from '../lib/shuffle.ts';
+import { a2IrregularVerbs } from './a2IrregularVerbs.ts';
 import { a2RegularVerbs } from './a2RegularVerbs.ts';
-import { a2Verbs } from './a2IrregularVerbs.ts';
 import { a2VerbTimes } from './verbTime.ts';
-import type { Verb, VerbQuizQuestion, VerbTimeShortName } from './verbTypes.ts';
-import type { QuizVerbType } from '../state.ts';
+import type { QuizVerbType, Verb, VerbQuizQuestion, VerbTimeShortName } from './verbTypes.ts';
 
-function createA2SessionVerbs(verbType: QuizVerbType): Verb[] {
+function getA2SessionVerbs(verbType: QuizVerbType): readonly Verb[] {
   switch (verbType) {
     case 'regular':
-      return [...a2RegularVerbs];
+      return a2RegularVerbs;
     case 'irregular':
-      return [...a2Verbs];
+      return a2IrregularVerbs;
     case 'both':
-      return [...a2Verbs, ...a2RegularVerbs];
+      return [...a2IrregularVerbs, ...a2RegularVerbs];
   }
 }
 
 export function createQuizStream(verbType: QuizVerbType): readonly VerbQuizQuestion[] {
-  const a2SessionVerbs = createA2SessionVerbs(verbType);
-  a2SessionVerbs.sort(() => Math.random() - 0.5);
-  return a2SessionVerbs.flatMap((verb) =>
+  return shuffle(getA2SessionVerbs(verbType)).flatMap((verb) =>
     Object.entries(verb.times).flatMap(([timeShortName, forms]) =>
       forms.map((form) => ({
         correctAnswer: form.form,

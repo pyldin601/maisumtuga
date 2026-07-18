@@ -1,0 +1,7 @@
+/* Import order fixes the cascade: tooltip reveal rules must precede the
+   dock's aria-expanded override, and base tokens come first. */
+@import './base.css';
+@import './quiz.css';
+@import './tooltip.css';
+@import './dock.css';
+@import './fry.css';

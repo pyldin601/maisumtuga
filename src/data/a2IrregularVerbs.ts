@@ -1,9 +1,11 @@
-import { createImperativeVerbForms, createVerbForms } from './verbSubjects.ts';
+import {
+  createImperativeVerbForms,
+  createVerbForms,
+  imperativeReflexivePronouns,
+  negativeImperativeReflexivePronouns,
+  reflexivePronouns,
+} from './verbSubjects.ts';
 import type { Verb } from './verbTypes.ts';
-
-const reflexivePronouns = ['-me', '-te', '-se', '-nos', '-se'];
-const imperativeReflexivePronouns = ['-te', '-se', '-nos', '-se'];
-const negativeImperativeReflexivePronouns = ['te', 'se', 'nos', 'se'];
 
 type CustomVerbInput = {
   infinitive: string;
@@ -250,7 +252,7 @@ const serImperativoNegativo = getImperativoBaseForms('ser', 'imperativoNegativo'
 const estarImperativoAfirmativo = getImperativoBaseForms('estar', 'imperativoAfirmativo');
 const estarImperativoNegativo = getImperativoBaseForms('estar', 'imperativoNegativo');
 
-export const a2Verbs: Verb[] = [
+export const a2IrregularVerbs: Verb[] = [
   createCustomVerb({
     infinitive: 'ser',
     translations: ['to be'],

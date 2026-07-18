@@ -18,16 +18,16 @@ Run `npm test`, `npm run lint`, and `npm run build` after code changes.
 
 ## Architecture Notes
 
-- `src/App.tsx` should stay thin. It renders the page shell and `VerbQuizSession`.
+- `src/App.tsx` should stay thin. It renders the page shell, composes the dock, and renders `VerbQuizSession`.
 - `src/components/quiz/VerbQuizSession/` owns the quiz session orchestration:
-  - building the verb question stream
-  - filtering due questions from Leitner progress
-  - updating Leitner progress on correct/wrong answers
-  - session continuation
-  - row positioning for the session stream
+  - `createSessionQuestions.ts` builds the frozen question list (due questions from Leitner progress first, then new ones)
+  - `useVerbQuizSession.ts` + `useVerbQuizSession.helpers.ts` hold pure session state
+  - `VerbQuizSession.tsx` wires Leitner updates on correct/wrong answers, session continuation, and row positioning
 - `useVerbQuizSession` should stay pure session state. Do not put `localStorage` or Leitner persistence in this hook.
-- `VerbQuiz` should stay focused on a single prompt/input interaction.
-- `src/state.ts` owns Leitner storage behavior.
+- `VerbQuiz` should stay focused on a single prompt/input interaction; `QuizPrompt` owns prompt rendering and the typewriter animation.
+- `src/services/leitner.ts` owns Leitner storage behavior; `src/services/quizSettings.ts` owns quiz settings persistence (exposed to React via `src/hooks/useQuizSettings.ts`).
+- `src/lib/storageKeys.ts` lists every persisted storage key. Never change existing key values — they are user data.
+- Styling lives in `src/styles/`, split per surface (`base`, `quiz`, `tooltip`, `dock`, `fry`); `index.css` fixes the cascade order, so keep new imports ordered deliberately.
 - Verb data is split by conjugation strategy:
   - `src/data/a2RegularVerbs.ts` owns regular verbs and regular verb phrases, including `baseInfinitive`, `suffix`, and `reflexive` handling.
   - `src/data/a2IrregularVerbs.ts` owns irregular verbs, stem-changing verbs, and phrases built from irregular bases.

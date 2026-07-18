@@ -1,30 +1,13 @@
-import AuthButton from '../auth/AuthButton';
-import type { QuizVerbType } from '../../state';
-import SettingsButton from './SettingsButton';
-import type { VerbTimeShortName } from '../../data/verbTypes.ts';
+import type { ReactNode } from 'react';
 
 interface AppDockProps {
-  onQuizVerbTimesChange(nextQuizVerbTimes: readonly VerbTimeShortName[]): void;
-  onQuizVerbTypeChange(nextQuizVerbType: QuizVerbType): void;
-  quizVerbTimes: readonly VerbTimeShortName[];
-  quizVerbType: QuizVerbType;
+  children: ReactNode;
 }
 
-export default function AppDock({
-  onQuizVerbTimesChange,
-  onQuizVerbTypeChange,
-  quizVerbTimes,
-  quizVerbType,
-}: AppDockProps) {
+export default function AppDock({ children }: AppDockProps) {
   return (
-    <nav className="app-dock" aria-label="Aplicacao">
-      <SettingsButton
-        onQuizVerbTimesChange={onQuizVerbTimesChange}
-        onQuizVerbTypeChange={onQuizVerbTypeChange}
-        quizVerbTimes={quizVerbTimes}
-        quizVerbType={quizVerbType}
-      />
-      <AuthButton />
+    <nav className="app-dock" aria-label="Aplicação">
+      {children}
     </nav>
   );
 }

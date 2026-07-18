@@ -1,5 +1,9 @@
 import type { VerbForm, VerbSubject } from './verbTypes.ts';
 
+export const reflexivePronouns = ['-me', '-te', '-se', '-nos', '-se'];
+export const imperativeReflexivePronouns = ['-te', '-se', '-nos', '-se'];
+export const negativeImperativeReflexivePronouns = ['te', 'se', 'nos', 'se'];
+
 export const a2VerbSubjects: VerbSubject[] = [
   { full: 'eu', short: 'eu' },
   { full: 'tu', short: 'tu' },

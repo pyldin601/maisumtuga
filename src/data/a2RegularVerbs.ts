@@ -1,4 +1,10 @@
-import { createImperativeVerbForms, createVerbForms } from './verbSubjects.ts';
+import {
+  createImperativeVerbForms,
+  createVerbForms,
+  imperativeReflexivePronouns,
+  negativeImperativeReflexivePronouns,
+  reflexivePronouns,
+} from './verbSubjects.ts';
 import type { Verb, VerbForm, VerbTimeShortName } from './verbTypes.ts';
 
 type RegularVerbEnding = 'ar' | 'er' | 'ir';
@@ -11,10 +17,6 @@ type RegularVerbInput = {
   suffix?: string | string[];
   reflexive?: boolean;
 };
-
-const reflexivePronouns = ['-me', '-te', '-se', '-nos', '-se'];
-const imperativeReflexivePronouns = ['-te', '-se', '-nos', '-se'];
-const negativeImperativeReflexivePronouns = ['te', 'se', 'nos', 'se'];
 
 const regularEndings: Record<RegularVerbEnding, Record<RegularIndicativeTime, string[]>> = {
   ar: {

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
+import { a2IrregularVerbs } from './a2IrregularVerbs.ts';
 import { a2RegularVerbs } from './a2RegularVerbs.ts';
-import { a2Verbs } from './a2IrregularVerbs.ts';
 import type { Verb, VerbTimeShortName } from './verbTypes.ts';
 
-const allVerbs = [...a2Verbs, ...a2RegularVerbs];
+const allVerbs = [...a2IrregularVerbs, ...a2RegularVerbs];
 const verbsByInfinitive = new Map(allVerbs.map((verb) => [verb.infinitive, verb]));
 const subjects = ['eu', 'tu', 'voce', 'nos', 'voces'] as const;
 const imperativeSubjects = ['tu', 'voce', 'nos', 'voces'] as const;
